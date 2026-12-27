@@ -1,4 +1,3 @@
-const fs = require("fs");
-const name = fs.readdirSync("/input")[0];
-fs.writeFileSync("/output/" + name.slice(0, -3) + ".out",
-  fs.readFileSync("/input/" + name, "utf8").replace(/([^\n])([^\n])/gu, "$2$1"));
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+const path = "/input/" + readdirSync("/input")[0];
+writeFileSync(path.replace(/in/g, "out"), readFileSync(path, "utf8").replace(/([^\n])([^\n])/gu, "$2$1"));
