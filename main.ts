@@ -1,4 +1,4 @@
-import * as fs from "node:fs";
+import { readdirSync, writeFileSync, readFileSync } from "node:fs";
 
-const entryName = fs.readdirSync("/input")[0];
-fs.writeFileSync("/output/" + entryName.replace(".in", ".out"), fs.readFileSync("/input/" + entryName, "utf8").replace(/([^\n])([^\n])/gu, "$2$1"));
+const file = readdirSync("/input")[0];
+writeFileSync("/output/" + file.replace(".in", ".out"), readFileSync("/input/" + file, "utf8").replace(/([^\n])([^\n])/gu, "$2$1"));
